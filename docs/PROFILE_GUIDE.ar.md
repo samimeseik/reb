@@ -101,6 +101,7 @@ question_ar: "نهاية الشهر: من يقفل الدفاتر؟"
 من مجلد نفّذت فيه `reb init` بوضع يسمح به ملفك:
 
 ```bash
+reb profile-check path/to/my-profile.yaml
 reb coverage --profile path/to/my-profile.yaml
 ```
 

@@ -54,6 +54,13 @@ def run(args: argparse.Namespace) -> Any:
                 for b in blocks()]
     if cmd == "profiles":
         return [{"id": p.id, "name": p.name, "name_ar": p.name_ar, "modes": [m.value for m in p.allowed_modes], "items": len(p.items)} for p in list_profiles()]
+    if cmd == "profile-check":
+        from .profiles import profile_problems
+
+        found = profile_problems(Path(args.file))
+        if found:
+            raise RebError("invalid_profile", "\n".join(found))
+        return {"ok": True, "file": args.file, "problems": []}
     if cmd == "init":
         if args.profile:
             from .profiles import load_profile
@@ -519,6 +526,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--notes")
 
     sub.add_parser("consistency", help="check that the parts of the blueprint fit together")
+
+    pc = sub.add_parser("profile-check", help="check a profile YAML file for mistakes")
+    pc.add_argument("file", help="path to the profile YAML file")
 
     s = sub.add_parser("mcp", help="run the MCP server (stdio)")
     return p

@@ -94,6 +94,7 @@ redone), `peak_load` (the busiest time), `staff_absence` (the key person is away
 In a folder where you have run `reb init` with a mode your profile allows:
 
 ```bash
+reb profile-check path/to/my-profile.yaml
 reb coverage --profile path/to/my-profile.yaml
 ```
 
