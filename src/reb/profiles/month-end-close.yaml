@@ -1,0 +1,64 @@
+﻿id: month-end-close
+name: Month-end close in a small company
+name_ar: الإقفال الشهري في شركة صغيرة
+description: How a small company closes its monthly books — cut-off, reconciliations, late invoices, post-close corrections and reporting timeliness. This profile gives no opinion or audit judgement on the accounts.
+allowed_modes: [self, engaged]
+items:
+  - id: fin.cutoff
+    layer: finance
+    question: What is the monthly cut-off date and how are revenue and expenses assigned to the right period?
+    question_ar: ما تاريخ الإقفال الشهري وكيف تُنسب الإيرادات والمصروفات إلى الفترة الصحيحة؟
+    required_grade: B
+    obligation: true
+    cases: [happy_path, exception_rework]
+    hints: ["month-end close checklist", "journal entries around the first and last three days of the month"]
+  - id: fin.bank-reconciliation
+    layer: finance
+    question: Are all bank and cash accounts reconciled to statements before the books are closed?
+    question_ar: هل تُطابَق جميع الحسابات البنكية وحسابات النقد مع كشوف الحساب قبل إقفال الدفاتر؟
+    required_grade: A
+    obligation: true
+    cases: [happy_path]
+    hints: ["signed monthly bank reconciliation sheet", "PDF bank statements"]
+  - id: fin.ar-ap-subledger
+    layer: finance
+    question: Do the customer and supplier subledgers agree with the general ledger control accounts each month?
+    question_ar: هل تتطابق دفاتر العملاء والموردين المساعدة مع حسابات المراقبة في دفتر الأستاذ العام شهرياً؟
+    required_grade: B
+    hints: ["aged receivables and aged payables export", "trial balance at month-end"]
+  - id: fin.late-invoices
+    layer: finance
+    question: How are supplier invoices that arrive after the cut-off date tracked, accrued or recorded?
+    question_ar: كيف تُتابع فواتير الموردين التي تصل بعد تاريخ الإقفال أو تُستحق أو تُسجَّل؟
+    required_grade: C
+    obligation: true
+    cases: [exception_rework]
+    hints: ["accrual schedule", "goods-received-not-invoiced list"]
+  - id: fin.post-close-changes
+    layer: systems
+    question: Who can post or edit entries after a month is locked, and is every post-close change logged?
+    question_ar: من يمكنه ترحيل أو تعديل قيود بعد إقفال الشهر، وهل يُسجَّل كل تعديل بعد الإقفال؟
+    required_grade: B
+    obligation: true
+    cases: [exception_rework]
+    hints: ["accounting software period-lock log", "audit trail export of adjusting entries"]
+  - id: fin.inventory-count
+    layer: operations
+    question: How are inventory or work-in-progress balances verified before closing the period?
+    question_ar: كيف يُتحقق من أرصدة المخزون أو الأعمال تحت التنفيذ قبل إقفال الفترة؟
+    required_grade: B
+    hints: ["cycle-count sheet", "stock valuation report at month-end"]
+  - id: fin.timeliness
+    layer: finance
+    question: How many working days after month-end are management figures finalized and delivered?
+    question_ar: كم يوم عمل بعد نهاية الشهر تُعتمد الأرقام الإدارية وتُسلَّم؟
+    required_grade: C
+    hints: ["close calendar with actual completion dates", "timestamped management report email"]
+  - id: fin.single-preparer
+    layer: people
+    question: Who reviews the close package before release, and what happens when the main bookkeeper is absent?
+    question_ar: من يراجع حزمة الإقفال قبل إصدارها، وماذا يحدث عند غياب المحاسب الرئيسي؟
+    required_grade: C
+    obligation: true
+    cases: [staff_absence]
+    hints: ["close review sign-off sheet", "written backup procedure"]
