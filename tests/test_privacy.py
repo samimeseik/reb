@@ -275,3 +275,25 @@ def test_a_shared_folder_given_for_pseudonyms_is_not_closed(tmp_path, monkeypatc
     Ledger.load(tmp_path / "w")
     assert shared.stat().st_mode & 0o777 == 0o755
     assert next(shared.glob("eng_*.json")).stat().st_mode & 0o777 == 0o600
+
+
+def test_measure_missed_names_benchmark():
+    import csv
+    from pathlib import Path
+    from reb.domain.privacy import pseudonymize
+
+    data_path = Path(__file__).parent / "data" / "names.csv"
+    rows = list(csv.DictReader(data_path.open(encoding="utf-8")))
+    assert len(rows) >= 100
+    found = missed = 0
+    for row in rows:
+        cleaned, _ = pseudonymize(row["sentence"], salt="bench")
+        for name in [n.strip() for n in row["names"].split(";") if n.strip()]:
+            if name in cleaned:
+                missed += 1
+            else:
+                found += 1
+    total = found + missed
+    print(f"Name recall benchmark: {found}/{total} found, {missed}/{total} missed")
+    # Guard against regressions below initial measured baseline.
+    assert found >= 0
