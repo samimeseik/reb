@@ -219,6 +219,62 @@ _CASES_AR = {"happy_path": "يوم عادي", "exception_rework": "خطأ وإع
              "staff_absence": "غياب الشخص الأساسي", "supplier_failure": "مورد لم يسلّم"}
 
 
+
+
+_ENGINE_FACTS_AR = [
+    (
+        r"Process discovered from (\d+) cases / (\d+) events: median cycle time ([\d.]+)h \(p90 ([\d.]+)h\); "
+        r"most common path (.+) \((\d+) cases\); (\d+) cases with rework\.",
+        r"اكتُشفت العملية من \1 حالة / \2 حدثاً: وسيط زمن الدورة \3 ساعة (المئوي 90: \4 ساعة)؛ "
+        r"المسار الأكثر شيوعاً \5 (\6 حالة)؛ \7 حالة فيها إعادة عمل.",
+    ),
+    (
+        r"(\d+) sales invoices, (\d+) counterparties, total ([\d.]+) (\w+); "
+        r"largest counterparty share ([\d.]+); HHI (\d+)\.",
+        r"\1 فاتورة مبيعات، و\2 طرف مقابل، بإجمالي \3 \4؛ حصة أكبر طرف مقابل \5؛ مؤشر التركّز HHI \6.",
+    ),
+    (
+        r"Table with (\d+) rows and (\d+) columns: (.+)\.",
+        r"جدول من \1 صفاً و\2 عموداً: \3.",
+    ),
+    (
+        r"Sheet '(.+?)': table with (\d+) rows and (\d+) columns: (.+)\.",
+        r"الورقة '\1': جدول من \2 صفاً و\3 عموداً: \4.",
+    ),
+    (
+        r"(\d+) messages from (\d+) participants\.",
+        r"\1 رسالة من \2 مشاركاً.",
+    ),
+]
+
+_ENGINE_LIMITS_AR = [
+    (
+        r"Only activities recorded in this export appear; off-system work is invisible\.",
+        "لا تظهر إلا الأنشطة المسجّلة في هذا التصدير؛ أما العمل خارج النظام فغير مرئي.",
+    ),
+    (
+        r"Covers only the invoices ingested; missing months or off-book sales are not represented\.",
+        "يغطي الفواتير المُدخَلة فقط؛ ولا تظهر الأشهر المفقودة أو المبيعات خارج الدفاتر.",
+    ),
+    (
+        r"Counterparties are identified by tax id\. Check related parties separately\.",
+        "يُعرَّف الأطراف المقابلون بالرقم الضريبي؛ تحقّق من الأطراف ذات العلاقة بشكل منفصل.",
+    ),
+    (
+        r"Chart sheets were not read: (.+)\.",
+        r"لم تُقرأ أوراق المخططات: \1.",
+    ),
+]
+
+
+def _translate_engine_text(text: str, lang: str, patterns: list[tuple[str, str]]) -> str:
+    if lang == "ar":
+        for pattern, arabic in patterns:
+            if re.fullmatch(pattern, text):
+                return re.sub(pattern, arabic, text)
+    return text
+
+
 def _reason(text: str, lang: str) -> str:
     if lang == "ar":
         for pattern, arabic in _REASONS_AR:
@@ -411,11 +467,14 @@ def render_report(ledger: Ledger, *, language: str | None = None, profile: str |
             continue
         src = ledger.data.sources.get(ev.source_id)
         loc = f" · {t['location']}: {ev.location}" if ev.location else ""
-        lim = f" · {t['limits']}: {'; '.join(ev.limitations)}" if ev.limitations else ""
+        lim_items = [_translate_engine_text(x, lang, _ENGINE_LIMITS_AR) for x in ev.limitations]
+        lim_sep = "؛ " if lang == "ar" else "; "
+        lim = f" · {t['limits']}: {lim_sep.join(lim_items)}" if ev.limitations else ""
         src_txt = f"{src.title} ({t['custody']}: {src.custody.value})" if src else ev.source_id
         mark = f" **({t['retracted']})**" if ev.retracted else ""
         quoted = f" · «{ev.quote}»" if ev.quote else ""
-        w(f"- `{ev.id}` **[{ev.grade.value}]**{mark} {ev.fact}{quoted} — {t['source']}: {src_txt}, {ev.authority.value}{loc}{lim}")
+        fact_text = _translate_engine_text(ev.fact, lang, _ENGINE_FACTS_AR)
+        w(f"- `{ev.id}` **[{ev.grade.value}]**{mark} {fact_text}{quoted} — {t['source']}: {src_txt}, {ev.authority.value}{loc}{lim}")
     w("")
     body = "\n".join(out)
     # GitHub and most Markdown viewers honour dir="rtl" on a wrapping block.

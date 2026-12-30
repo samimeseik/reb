@@ -189,3 +189,21 @@ def test_every_obligation_reason_has_an_arabic_text():
     for literal in literals:
         text = re.sub(r"\{[^}]*\}", "B", "".join(re.findall(r'"([^"]*)"', literal)))
         assert re.search(r"[\u0600-\u06FF]", report._reason(text, "ar")), text
+
+
+def test_arabic_report_translates_engine_facts_and_limits():
+    from reb.application.report import _ENGINE_FACTS_AR, _ENGINE_LIMITS_AR, _translate_engine_text
+
+    inv = "5 sales invoices, 3 counterparties, total 1464000.0 TRY; largest counterparty share 0.82; HHI 6883."
+    proc = "Process discovered from 8 cases / 24 events: median cycle time 576.0h (p90 744.0h); most common path a -> b (8 cases); 0 cases with rework."
+    lim = "Only activities recorded in this export appear; off-system work is invisible."
+    analyst = "Custom note written by analyst."
+
+    ar_inv = _translate_engine_text(inv, "ar", _ENGINE_FACTS_AR)
+    ar_proc = _translate_engine_text(proc, "ar", _ENGINE_FACTS_AR)
+    ar_lim = _translate_engine_text(lim, "ar", _ENGINE_LIMITS_AR)
+    assert "1464000.0" in ar_inv and "6883" in ar_inv and "sales invoices" not in ar_inv
+    assert "576.0" in ar_proc and "744.0" in ar_proc and "Process discovered" not in ar_proc
+    assert "Only activities" not in ar_lim
+    assert _translate_engine_text(inv, "en", _ENGINE_FACTS_AR) == inv
+    assert _translate_engine_text(analyst, "ar", _ENGINE_FACTS_AR) == analyst
