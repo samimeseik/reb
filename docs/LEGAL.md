@@ -1,5 +1,7 @@
 # Legal and ethical use
 
+[العربية](LEGAL.ar.md)
+
 > Orientation only, not legal advice. Laws differ by country. Ask a lawyer
 > where you operate before relying on any of this.
 
