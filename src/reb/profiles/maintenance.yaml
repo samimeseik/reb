@@ -1,0 +1,56 @@
+﻿id: maintenance
+name: Machine maintenance in a factory or workshop
+name_ar: صيانة المكائن في مصنع أو ورشة
+description: How a factory or workshop keeps its equipment running — breakdown records, planned maintenance, spare parts, outside contractors and technician dependency.
+allowed_modes: [self, engaged]
+items:
+  - id: mnt.breakdown-log
+    layer: equipment
+    question: How are machine breakdowns, downtime hours and root causes recorded?
+    question_ar: كيف تُسجَّل أعطال المكائن وساعات التوقف والأسباب الجذرية؟
+    required_grade: B
+    obligation: true
+    cases: [exception_rework, happy_path]
+    hints: ["downtime or breakdown log", "CMMS work order export"]
+  - id: mnt.planned-schedule
+    layer: equipment
+    question: Is there a written preventive maintenance schedule, and what share of planned tasks are completed on time?
+    question_ar: هل يوجد جدول مكتوب للصيانة الوقائية، وما نسبة المهام المخططة التي تُنجز في وقتها؟
+    required_grade: B
+    obligation: true
+    cases: [happy_path]
+    hints: ["preventive maintenance calendar", "signed inspection checklists"]
+  - id: mnt.spare-parts
+    layer: supply
+    question: How are critical spare parts identified, stocked and reordered before a stoppage?
+    question_ar: كيف تُحدَّد قطع الغيار الحرجة وتُخزَّن ويُعاد طلبها قبل حدوث توقف؟
+    required_grade: B
+    obligation: true
+    cases: [supplier_failure, peak_load]
+    hints: ["critical spares inventory list", "purchase orders and supplier lead times"]
+  - id: mnt.contractors
+    layer: supply
+    question: Which repairs depend on outside contractors or OEM technicians, and what are their response times?
+    question_ar: أي إصلاحات تعتمد على مقاولين خارجيين أو فنيي الشركة المصنِّعة، وما أوقات استجابتهم؟
+    required_grade: C
+    hints: ["service agreements or invoices", "call-out response records"]
+  - id: mnt.single-technician
+    layer: people
+    question: Which machines can only one technician repair, and what happens if that person is absent?
+    question_ar: أي مكائن لا يستطيع إصلاحها إلا فني واحد، وماذا يحدث عند غياب ذلك الشخص؟
+    required_grade: C
+    obligation: true
+    cases: [staff_absence]
+    hints: ["technician skills matrix", "troubleshooting guides or wiring diagrams"]
+  - id: mnt.repeat-failures
+    layer: equipment
+    question: Which machines suffer the most repeat failures, and what recurring cost do they drive?
+    question_ar: أي مكائن تتكرر أعطالها أكثر من غيرها، وما التكلفة المتكررة التي تسببها؟
+    required_grade: B
+    hints: ["annual repair cost by machine", "repeat work orders over the past 12 months"]
+  - id: mnt.safety-lockout
+    layer: regulation
+    question: Are lockout/tagout and restart checks documented before repaired machines return to production?
+    question_ar: هل تُوثَّق إجراءات العزل الآمن وفحوص إعادة التشغيل قبل عودة المكائن المصلَّحة للإنتاج؟
+    required_grade: B
+    hints: ["signed lockout/tagout sheet", "restart handover checklist"]

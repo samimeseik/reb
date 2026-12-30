@@ -179,6 +179,7 @@ Analyses:
 | `dd-evidence` | Evidence file before buying or partnering, with consent. No valuation | engaged, self |
 | `factory-capacity` | Can this factory make what it claims? | engaged, self |
 | `hiring-system` | How people are found, selected, onboarded, paid and kept | self, engaged |
+| `maintenance` | Machine maintenance: breakdown logs, planned work, spare parts, contractors and technician dependency | self, engaged |
 | `it-systems` | Systems and data map, manual hand-offs. Software internals go to REA | self, engaged |
 | `ngo-funder` | Non-profit evidence file for a funder, partner or board: governance, money in and out, reach, impact evidence | engaged, self |
 | `desk-scan` | Public records and signals only: observations and questions | public |
