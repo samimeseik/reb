@@ -97,7 +97,27 @@ _PRIVATE_COLUMNS = [
     ("PERSON", re.compile(r"employee.?name|full.?name|first.?name|last.?name|surname|contact.?(?:person|name)|"
                           r"ad.?soyad|\bsoyad|personel.?ad|çalışan.?ad|اسم.?(?:الموظف|العامل|السائق|المندوب)|الاسم.?الكامل",
                           re.I)),
+    ("CUSTOMER", re.compile(r"customer.?name|client.?name|buyer.?name|müşteri.?ad|musteri.?ad|"
+                            r"اسم.?(?:العميل|الزبون|المشتري)", re.I)),
 ]
+_COMPANY_MARKER = re.compile(
+    r"\b(?:ltd|llc|inc|corp|co|plc|gmbh|sarl|sas|bv|ag|sa|oy|ab|kk|lp|llp|group|holdings?|trading|"
+    r"company|industries|industrial|services|solutions|systems|technologies|tech|logistics|store|shop|"
+    r"market|factory|works|enterprises?|studio|agency|clinic|hospital|school|university|bank)\b|"
+    r"a\.?ş\.?|ltd\.?\s*şti\.?|şti\.?|tic\.?|san\.?|شركة|مؤسسة|مجموعة|مصنع|متجر|مكتب|عيادة|مدرسة|بنك|ذ\.م\.م|ش\.م\.م",
+    re.I,
+)
+
+
+def _is_likely_company(value: str) -> bool:
+    """Return True when a customer-column cell clearly looks like an organization name."""
+    cleaned = value.strip()
+    if not cleaned:
+        return True
+    if _COMPANY_MARKER.search(cleaned):
+        return True
+    # Digits, ampersands, or slashes inside a customer label usually indicate a business/branch name.
+    return bool(re.search(r"[&/\d]", cleaned))
 _BUSINESS_COLUMN = re.compile(
     r"order|invoice|amount|total|price|cost|balance|qty|quantity|barcode|sku|ticket|shipment|tracking|batch|timestamp|"
     r"\bvkn|vergi|tax|sipari|fatura|tutar|toplam|fiyat|bakiye|miktar|adet|"
@@ -127,9 +147,17 @@ def business_numbers(rows: Rows) -> set[str]:
 
 
 def column_names(rows: Rows) -> list[str]:
-    """Values of columns that hold people's names."""
-    columns = [c for c in (rows[0] if rows else {}) if _column_kind(c) == "PERSON"]
-    return list(dict.fromkeys(str(r[c]) for r in rows for c in columns if r.get(c)))
+    """Values of columns that hold people's names (and non-company values in customer columns)."""
+    headers = list(rows[0]) if rows else []
+    person_cols = [c for c in headers if _column_kind(c) == "PERSON"]
+    customer_cols = [c for c in headers if _column_kind(c) == "CUSTOMER"]
+    names = [str(r[c]) for r in rows for c in person_cols if r.get(c)]
+    for r in rows:
+        for c in customer_cols:
+            val = r.get(c)
+            if val is not None and not _is_likely_company(str(val)):
+                names.append(str(val))
+    return list(dict.fromkeys(names))
 
 
 def _rows_as_text(rows: Rows, token: Callable[[str, str], str] | None = None) -> str:

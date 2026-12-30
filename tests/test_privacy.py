@@ -275,3 +275,23 @@ def test_a_shared_folder_given_for_pseudonyms_is_not_closed(tmp_path, monkeypatc
     Ledger.load(tmp_path / "w")
     assert shared.stat().st_mode & 0o777 == 0o755
     assert next(shared.glob("eng_*.json")).stat().st_mode & 0o777 == 0o600
+
+
+def test_customer_column_hides_people_and_keeps_companies():
+    from reb.providers.spreadsheet import column_names
+
+    rows = [
+        {"customer_name": "Acme Trading Ltd", "amount": "100"},
+        {"customer_name": "شركة النور للتجارة", "amount": "250"},
+        {"customer_name": "Yılmaz Makina A.Ş.", "amount": "300"},
+        {"customer_name": "Tariq Hassan", "amount": "75"},
+        {"customer_name": "سالم العتيبي", "amount": "90"},
+        {"customer_name": "Zeynep Demir", "amount": "120"},
+    ]
+    hidden = column_names(rows)
+    assert "Tariq Hassan" in hidden
+    assert "سالم العتيبي" in hidden
+    assert "Zeynep Demir" in hidden
+    assert "Acme Trading Ltd" not in hidden
+    assert "شركة النور للتجارة" not in hidden
+    assert "Yılmaz Makina A.Ş." not in hidden
