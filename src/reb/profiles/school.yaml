@@ -1,0 +1,70 @@
+﻿id: school
+name: Private school
+name_ar: مدرسة خاصة
+description: How a private school operates across enrolment, tuition and fee collection, staffing, timetabling, licensing and safeguarding. No question asks for data about an individual pupil.
+allowed_modes: [self, engaged]
+items:
+  - id: sch.enrolment
+    layer: customer
+    question: How many pupils are enrolled by grade compared with licensed seat capacity, and how has retention moved over the past three years?
+    question_ar: كم عدد الطلاب المسجَّلين في كل صف مقارنة بالطاقة المرخَّصة، وكيف تغيَّرت نسبة الاستمرار خلال السنوات الثلاث الماضية؟
+    required_grade: B
+    obligation: true
+    cases: [happy_path, peak_load]
+    hints: ["anonymized aggregate enrolment summary by grade", "annual re-enrolment totals"]
+  - id: sch.fees-collection
+    layer: revenue
+    question: What is the tuition schedule, discount policy and overall collection rate before and after due dates?
+    question_ar: ما هيكل الرسوم الدراسية وسياسة الخصومات ونسبة التحصيل الإجمالية قبل تواريخ الاستحقاق وبعدها؟
+    required_grade: A
+    obligation: true
+    cases: [happy_path, exception_rework]
+    hints: ["published fee schedule", "aggregate aged fee-receivables summary without student names"]
+  - id: sch.refunds-withdrawals
+    layer: finance
+    question: How are mid-year withdrawals, deposits and fee refunds handled in practice?
+    question_ar: كيف تُعالَج الانسحابات أثناء العام الدراسي والودائع واسترداد الرسوم عملياً؟
+    required_grade: C
+    hints: ["written withdrawal and refund policy", "aggregate refund totals for the last academic year"]
+  - id: sch.staffing
+    layer: people
+    question: How many teachers and support staff cover each subject, and what is annual staff turnover?
+    question_ar: كم عدد المعلمين وموظفي الدعم لكل مادة، وما معدل دوران الموظفين السنوي؟
+    required_grade: B
+    obligation: true
+    cases: [happy_path, staff_absence]
+    hints: ["aggregate staffing table by department", "recruitment and exit summary counts"]
+  - id: sch.substitute-cover
+    layer: operations
+    question: How are classes covered when a teacher is absent on short notice?
+    question_ar: كيف تُغطّى الحصص عند غياب معلم بشكل مفاجئ؟
+    required_grade: C
+    obligation: true
+    cases: [staff_absence]
+    hints: ["substitute cover roster or procedure", "monthly uncovered-lesson count"]
+  - id: sch.timetable
+    layer: operations
+    question: How is the weekly timetable built, and what share of rooms and specialist labs are utilized during peak hours?
+    question_ar: كيف يُبنى الجدول الأسبوعي، وما نسبة إشغال القاعات والمختبرات المتخصصة في أوقات الذروة؟
+    required_grade: C
+    hints: ["master weekly timetable", "room utilization sheet"]
+  - id: sch.licensing
+    layer: regulation
+    question: Which operating, curriculum, fire and health licences are required, and when does each expire?
+    question_ar: ما التراخيص التشغيلية والتعليمية والسلامة والصحة المطلوبة، ومتى ينتهي كل منها؟
+    required_grade: A
+    hints: ["current licence register", "inspection certificates and renewal dates"]
+  - id: sch.safeguarding
+    layer: regulation
+    question: What safeguarding, background-check and incident-escalation procedures exist for staff and visitors?
+    question_ar: ما إجراءات حماية الطلاب والتحقق من خلفية الموظفين وتصعيد الحوادث للموظفين والزوار؟
+    required_grade: B
+    obligation: true
+    cases: [exception_rework]
+    hints: ["written safeguarding policy", "staff training completion totals without personal files"]
+  - id: sch.systems-comms
+    layer: systems
+    question: Which software systems run attendance, grading and parent communications, and who holds admin access?
+    question_ar: ما الأنظمة البرمجية المستخدمة للحضور والدرجات والتواصل مع أولياء الأمور، ومن يملك صلاحيات الإدارة؟
+    required_grade: C
+    hints: ["software and vendor list", "role-based access summary"]

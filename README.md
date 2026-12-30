@@ -26,7 +26,7 @@ Arabic-speaking buyer compares what a Turkish supplier says with its own order l
 e-invoices, and gets a report in [Arabic](https://github.com/samimeseik/reb/blob/main/examples/supplier-check/report.ar.md)
 or [English](https://github.com/samimeseik/reb/blob/main/examples/supplier-check/report.en.md) (invented data).
 
-Ministries, agencies, clubs and schools have
+Ministries, agencies and clubs have
 blueprint archetypes but no profile yet.
 
 Give it whatever is available — a website, a name, social accounts, documents,
@@ -179,6 +179,7 @@ Analyses:
 | `dd-evidence` | Evidence file before buying or partnering, with consent. No valuation | engaged, self |
 | `factory-capacity` | Can this factory make what it claims? | engaged, self |
 | `hiring-system` | How people are found, selected, onboarded, paid and kept | self, engaged |
+| `school` | Private school: enrolment, tuition collection, staffing, timetabling, licensing and safeguarding (no individual pupil data) | self, engaged |
 | `it-systems` | Systems and data map, manual hand-offs. Software internals go to REA | self, engaged |
 | `ngo-funder` | Non-profit evidence file for a funder, partner or board: governance, money in and out, reach, impact evidence | engaged, self |
 | `desk-scan` | Public records and signals only: observations and questions | public |
